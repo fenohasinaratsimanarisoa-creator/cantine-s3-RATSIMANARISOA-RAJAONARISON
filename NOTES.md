@@ -94,6 +94,6 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 2
 
-1. 
-2. 
-3. 
+1. Les nombres à virgule flottante représentent certaines décimales de manière approchée. En PHP, `0.1 + 0.2 == 0.3` vaut `false`, donc une comparaison ou un calcul financier peut produire une erreur. Les Ariary sont conservés en entiers et les divisions en `intdiv` évitent ces écarts.
+2. Marquer une réservation `annulee` conserve son historique: on garde son montant initial, ses dates, son client et son menu, ainsi que la date d'annulation et le remboursement. Une suppression ferait perdre ces informations comptables et de suivi.
+3. Passer la date du jour permet de rejouer exactement les mêmes jeux d'essai quel que soit le jour réel de l'ordinateur. Elle rend aussi les tests reproductibles et permet de vérifier séparément les limites de remboursement sans attendre que la date change.

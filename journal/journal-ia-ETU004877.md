@@ -15,6 +15,7 @@ Une ligne par demande.
 |---|---|---|---|---|---|---|
 | 1 | 2026-12-18 | GitHub Copilot | Implémenter les règles R3/R4, les tests ciblés et les réponses niveau 1 | Modifiée: validation de la syntaxe puis tests séparés des limites R3/R4 | `php -l` sur les fichiers modifiés; tests PDO SQLite J+1/J+2 et 110+10/110+11 | 2adbec7 |
 | 2 | 2026-12-18 | GitHub Copilot | Rédiger les réponses niveau 1 et journaliser les tests T4 | Modifiée: vérifications ciblées conservées sans prétendre que les 24 cas ont été testés dans le navigateur | `git diff --check` et validation VS Code des fichiers Markdown | dc912d9 |
+| 3 | 2026-12-18 | GitHub Copilot | Préparer les réponses niveau 2 et journaliser les tests T7 | Modifiée: seuls les cas vérifiés sont enregistrés; les résultats N2-10 à N2-19 ont été exécutés avec SQLite mémoire | PHP XAMPP, SQLite mémoire, vérification des montants R8 et de `0.1 + 0.2 == 0.3` | À compléter après commit |
 
 ## Bilan personnel
 
