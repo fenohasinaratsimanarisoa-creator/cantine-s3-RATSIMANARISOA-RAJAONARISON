@@ -14,14 +14,14 @@ Une ligne par tâche (ou par correction importante).
 
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
-| | | | | |
-| | | | | |
+| 2026-12-18 | T3 : délai R3 et disponibilité R4 | 2adbec7 | Vérifications ciblées R3 J+1/J+2 et R4 110+10/110+11 | Fenohasina doit relire le code T3 |
+| 2026-12-18 | T4 : tests niveau 1 et réponses | À compléter après commit | N1-16, N1-17, N1-18, N1-19 | Fenohasina vérifie le code R1/R2; Brian vérifie R3/R4 |
 | | | | | |
 
 ## Difficultés rencontrées
 
-(Un problème, la cause trouvée, la solution.)
+PHP 8.3 disponible au système ne charge pas l'extension SQLite, et PHP XAMPP fournit SQLite mais reste en PHP 7.3. Les tests R3/R4 ont donc été exécutés directement avec PDO SQLite en isolant les règles, sans modifier le schéma ni les données de démonstration.
 
 ## Apprentissages
 
-(Deux ou trois phrases : une notion maintenant comprise, une erreur à ne plus faire.)
+Les règles R3 et R4 doivent être appliquées après R1/R2. Pour R4, chaque jour de la période est parcouru et les seules réservations confirmées dont les bornes contiennent ce jour sont additionnées.

@@ -13,10 +13,9 @@ Une ligne par demande.
 
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
-| 1 | | | | | | |
-| 2 | | | | | | |
+| 1 | 2026-12-18 | GitHub Copilot | Implémenter les règles R3/R4, les tests ciblés et les réponses niveau 1 | Modifiée: validation de la syntaxe puis tests séparés des limites R3/R4 | `php -l` sur les fichiers modifiés; tests PDO SQLite J+1/J+2 et 110+10/110+11 | 2adbec7 |
 
 ## Bilan personnel
 
-- Une réponse de l'IA que j'ai trouvée fausse ou incomplète, et comment je l'ai vu :
-- Une partie de mon code que je sais expliquer sans l'aide de l'IA :
+- Une réponse de l'IA que j'ai trouvée fausse ou incomplète, et comment je l'ai vu : aucune réponse incorrecte n'a été conservée sans vérification; les limites R3/R4 ont été contrôlées séparément.
+- Une partie de mon code que je sais expliquer sans l'aide de l'IA : R3 calcule l'écart entre la date du jour et le début; R4 parcourt chaque jour demandé et somme uniquement les réservations confirmées qui contiennent ce jour.

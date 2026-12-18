@@ -88,9 +88,9 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
-2. 
-3. 
+1. Les contrôles du navigateur peuvent être contournés ou désactivés; ils dépendent aussi du navigateur et ne sont pas une règle de sécurité côté serveur. PHP doit donc valider toute saisie avant l'insertion.
+2. Dans `disponibilite()`, la requête ajoute `WHERE statut = 'confirmee'`, donc les réservations annulées sont exclues du calcul. Si cette règle était oubliée, Mme Hanta pourrait perdre des places disponibles et se voir proposer un refus injustifié sur les jours concernés.
+3. L'ordre fixe garantit qu'une même saisie donne toujours le même premier refus. Par exemple, un nom vide avec une date inexistante viole R1 et R2: R1 s'affiche en premier.
 
 ### Niveau 2
 
