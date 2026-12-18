@@ -101,4 +101,31 @@ final class Validation
 
         return null;
     }
+
+    public static function montant(PDO $pdo, string $menu, int $couverts, string $dateJour, string $debut, string $fin): int
+    {
+        $stmt = $pdo->prepare('SELECT prix FROM menus WHERE code = :code');
+        $stmt->execute([':code' => $menu]);
+        $prixCouvert = (int) $stmt->fetchColumn();
+
+        $jours = self::ecart($debut, $fin) + 1;
+        $repas = $couverts * $jours;
+        $montant = $repas * $prixCouvert;
+
+        $ecart = self::ecart($dateJour, $debut);
+        if ($ecart >= 2 && $ecart <= 4) {
+            $montant += intdiv($montant * 10, 100);
+        }
+
+        if ($repas >= 100) {
+            $montant -= intdiv($montant * 10, 100);
+        }
+
+        $reste = $montant % 100;
+        if ($reste !== 0) {
+            $montant += 100 - $reste;
+        }
+
+        return $montant;
+    }
 }

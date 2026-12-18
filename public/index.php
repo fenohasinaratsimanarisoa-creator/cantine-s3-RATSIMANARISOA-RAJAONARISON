@@ -68,6 +68,15 @@ Flight::route('POST /reserver', function () {
         return;
     }
 
+    $montant = Validation::montant(
+        $pdo,
+        $saisie['menu'],
+        (int) $saisie['couverts'],
+        $saisie['date_jour'],
+        $saisie['date_debut'],
+        $saisie['date_fin']
+    );
+
     $stmt = $pdo->prepare(
         'INSERT INTO reservations (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
          VALUES (:client, :menu, :couverts, :date_debut, :date_fin, :montant, :statut, :date_reservation)'
@@ -78,12 +87,12 @@ Flight::route('POST /reserver', function () {
         ':couverts' => (int) $saisie['couverts'],
         ':date_debut' => $saisie['date_debut'],
         ':date_fin' => $saisie['date_fin'],
-        ':montant' => 0,
+        ':montant' => $montant,
         ':statut' => 'confirmee',
         ':date_reservation' => $saisie['date_jour'],
     ]);
 
-    afficherAccueil('Réservation enregistrée.', 'succes', [], $saisie['date_jour']);
+    afficherAccueil('Réservation enregistrée - montant : ' . number_format($montant, 0, '', ' ') . ' Ar.', 'succes', [], $saisie['date_jour']);
 });
 
 Flight::start();
