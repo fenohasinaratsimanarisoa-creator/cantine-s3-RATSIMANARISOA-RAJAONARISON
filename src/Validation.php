@@ -65,4 +65,40 @@ final class Validation
 
         return null;
     }
+
+    public static function delai(string $dateJour, string $debut): ?string
+    {
+        if (self::ecart($dateJour, $debut) < 2) {
+            return 'R3 : la reservation doit commencer au moins 2 jours apres la date du jour.';
+        }
+
+        return null;
+    }
+
+    public static function disponibilite(PDO $pdo, string $debut, string $fin, int $couverts): ?string
+    {
+        $jour = new DateTime($debut);
+        $finDate = new DateTime($fin);
+
+        while ($jour <= $finDate) {
+            $jourTexte = $jour->format('Y-m-d');
+            $stmt = $pdo->prepare(
+                "SELECT COALESCE(SUM(couverts), 0)
+                 FROM reservations
+                 WHERE statut = 'confirmee'
+                   AND date_debut <= :jour
+                   AND date_fin >= :jour"
+            );
+            $stmt->execute([':jour' => $jourTexte]);
+            $dejaReserves = (int) $stmt->fetchColumn();
+
+            if ($dejaReserves + $couverts > 120) {
+                return 'R4 : la cuisine ne peut pas servir plus de 120 couverts par jour.';
+            }
+
+            $jour->modify('+1 day');
+        }
+
+        return null;
+    }
 }

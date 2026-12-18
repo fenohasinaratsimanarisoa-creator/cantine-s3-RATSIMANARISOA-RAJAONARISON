@@ -49,9 +49,18 @@ Flight::route('POST /reserver', function () {
     $erreur = Validation::saisies($pdo, $saisie)
         ?? Validation::dates($saisie['date_debut'], $saisie['date_fin']);
 
-    // La date du jour sert à R3 et au prix : elle doit être une vraie date.
+    // La date du jour sert à R3 : elle doit être une vraie date.
     if ($erreur === null && !Validation::dateValide($saisie['date_jour'])) {
         $erreur = 'Date du jour invalide (format AAAA-MM-JJ).';
+    }
+    if ($erreur === null) {
+        $erreur = Validation::delai($saisie['date_jour'], $saisie['date_debut'])
+            ?? Validation::disponibilite(
+                $pdo,
+                $saisie['date_debut'],
+                $saisie['date_fin'],
+                (int) $saisie['couverts']
+            );
     }
 
     if ($erreur !== null) {
