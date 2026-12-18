@@ -4,10 +4,10 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+| Étudiant A | RATSIMANARISOA Fenohasina | ETU004715 | fenohasinaratsimanarisoa-creator |
+| Étudiant B | RAJAONARISON Fanomezana Brian | ETU004877 | fanomezanabrian-collab |
 
-Adresse du dépôt public : 
+Adresse du dépôt public : https://github.com/fenohasinaratsimanarisoa-creator/cantine-s3-Fenohasina-Brian 
 
 ---
 
