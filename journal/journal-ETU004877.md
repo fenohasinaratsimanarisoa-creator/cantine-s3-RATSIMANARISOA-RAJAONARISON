@@ -15,7 +15,7 @@ Une ligne par tâche (ou par correction importante).
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
 | 2026-12-18 | T3 : délai R3 et disponibilité R4 | 2adbec7 | Vérifications ciblées R3 J+1/J+2 et R4 110+10/110+11 | Fenohasina doit relire le code T3 |
-| 2026-12-18 | T4 : tests niveau 1 et réponses | À compléter après commit | N1-16, N1-17, N1-18, N1-19 | Fenohasina vérifie le code R1/R2; Brian vérifie R3/R4 |
+| 2026-12-18 | T4 : tests niveau 1 et réponses | dc912d9 | N1-16, N1-17, N1-18, N1-19 | Fenohasina vérifie le code R1/R2; Brian vérifie R3/R4 |
 | | | | | |
 
 ## Difficultés rencontrées

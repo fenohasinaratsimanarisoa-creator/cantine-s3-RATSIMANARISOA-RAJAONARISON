@@ -14,6 +14,7 @@ Une ligne par demande.
 | N° | Date | Outil | Demande (résumé) | Réponse : gardée, modifiée ou rejetée (pourquoi) | Vérification faite | Hash du commit |
 |---|---|---|---|---|---|---|
 | 1 | 2026-12-18 | GitHub Copilot | Implémenter les règles R3/R4, les tests ciblés et les réponses niveau 1 | Modifiée: validation de la syntaxe puis tests séparés des limites R3/R4 | `php -l` sur les fichiers modifiés; tests PDO SQLite J+1/J+2 et 110+10/110+11 | 2adbec7 |
+| 2 | 2026-12-18 | GitHub Copilot | Rédiger les réponses niveau 1 et journaliser les tests T4 | Modifiée: vérifications ciblées conservées sans prétendre que les 24 cas ont été testés dans le navigateur | `git diff --check` et validation VS Code des fichiers Markdown | dc912d9 |
 
 ## Bilan personnel
 
