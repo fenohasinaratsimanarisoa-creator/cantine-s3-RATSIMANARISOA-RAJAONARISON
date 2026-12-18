@@ -18,7 +18,7 @@ Une ligne par tâche (ou par correction importante).
 | 2026-12-18 | T4 : tests niveau 1 et réponses | dc912d9 | N1-16, N1-17, N1-18, N1-19 | Fenohasina vérifie le code R1/R2; Brian vérifie R3/R4 |
 | 2026-12-18 | T5 : calcul du montant R5 R6 R7 | a260617 | N2-01 à N2-09 | Brian vérifie les montants attendus |
 | 2026-12-18 | T6 : annulation R8 | db27057, 179bc63 | N2-10 à N2-19 | Fenohasina doit relire la route d'annulation |
-| 2026-12-18 | T7 : tests niveau 2 et réponses | À compléter après commit | N2-01 à N2-19 | Relecture croisée Brian/Fenohasina |
+| 2026-12-18 | T7 : tests niveau 2 et réponses | bfdb568 | N2-01 à N2-19 | Relecture croisée Brian/Fenohasina |
 
 ## Difficultés rencontrées
 
