@@ -5,6 +5,7 @@ declare(strict_types=1);
 require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
+use App\Validation;
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -44,6 +45,19 @@ Flight::route('GET /', function () {
 Flight::route('POST /reserver', function () {
     $saisie = lireFormulaire(['client', 'menu', 'couverts', 'date_debut', 'date_fin', 'date_jour']);
     $pdo = Database::connexion();
+
+    $erreur = Validation::saisies($pdo, $saisie)
+        ?? Validation::dates($saisie['date_debut'], $saisie['date_fin']);
+
+    // La date du jour sert à R3 et au prix : elle doit être une vraie date.
+    if ($erreur === null && !Validation::dateValide($saisie['date_jour'])) {
+        $erreur = 'Date du jour invalide (format AAAA-MM-JJ).';
+    }
+
+    if ($erreur !== null) {
+        afficherAccueil($erreur, 'erreur', $saisie, $saisie['date_jour']);
+        return;
+    }
 
     $stmt = $pdo->prepare(
         'INSERT INTO reservations (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
